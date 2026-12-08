@@ -14,7 +14,7 @@ public class Patient {
         this.patientId = patientId;
         this.name = name;
         this.severityLevel = severityLevel;
-        this.effectivePriority = severityLevel;
+        this.effectivePriority = 6 - severityLevel;
         this.arrivalTime = System.currentTimeMillis();
     }
 
@@ -42,7 +42,7 @@ public class Patient {
         long waitingTime = currentTime - arrivalTime;
         long intervals = waitingTime / waitInterval;
 
-        effectivePriority = (int) Math.max(1, severityLevel - intervals);
+        effectivePriority = (int) Math.max(1, (6 - severityLevel - intervals));
     }
 
     public String toString() {
